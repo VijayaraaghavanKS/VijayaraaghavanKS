@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "General Sans"; src: url(/fonts/GeneralSans-Variable.woff2); font-weight: 200 700; }
+  html, body { margin: 0; background: transparent; overflow: hidden; font-family: "General Sans"; color: #1b1712; }
+  /* the banner: a handscroll that opens from the middle */
+  #banner { position: absolute; inset: 0; }
+  .roll { position: absolute; top: 14px; bottom: 14px; left: 14px; right: 14px; background: url(/textures/damask.webp) 50% 50% / 150px; overflow: hidden; }
+  .roll::before, .roll::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: 0; box-shadow: inset 0 0 0 2px #7b5527, inset 0 0 26px rgba(50, 28, 8, 0.45); }
+  .sheet { position: absolute; top: 18px; bottom: 18px; left: 76px; right: 76px; background: #eadcc3 url(/textures/xuan.webp) 0 0 / 560px; box-shadow: 0 0 0 1px #6d4a20, 0 0 0 4px #c79a4b, 0 0 0 5px #6d4a20; }
+  .rod { position: absolute; top: 4px; bottom: 4px; width: 20px; margin-left: -10px; border-radius: 3px; z-index: 40; background: linear-gradient(90deg, #1d0f06, #6e4523 32%, #9a6a3a 45%, #4a2a12 72%, #150a04); }
+  .rod::before, .rod::after { content: ""; position: absolute; left: 4px; right: 4px; height: 8px; border-radius: 3px; background: linear-gradient(90deg, #7b5527, #e6c27a 40%, #8a6230); }
+  .rod::before { top: -4px; } .rod::after { bottom: -4px; }
+  #name { position: absolute; }
+  #vk { position: absolute; width: 58px; right: 112px; bottom: 44px; mix-blend-mode: multiply; }
+  /* a card: one project on a piece of parchment */
+  #card { position: absolute; inset: 0; display: none; }
+  #card .p { position: absolute; inset: 0; background: url(/textures/parchment.webp) 0 0 / 100% 100%; }
+  #card .seal { position: absolute; left: 34px; top: 36px; width: 66px; mix-blend-mode: multiply; }
+  #card canvas { position: absolute; left: 116px; }
+  #card p { position: absolute; left: 36px; right: 36px; top: 124px; margin: 0; font-size: 18px; line-height: 1.38; font-weight: 500; text-wrap: pretty; }
+</style>
+<div id="banner"><div class="roll"><div class="sheet"></div></div><canvas id="name"></canvas><img id="vk" src="/seals/you.webp" /><i class="rod" id="ra"></i><i class="rod" id="rb"></i></div>
+<div id="card"><div class="p"></div><img class="seal" /><canvas></canvas><p></p></div>
+<script type="module" src="/studio.js"></script>
