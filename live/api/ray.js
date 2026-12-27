@@ -1,0 +1,35 @@
+// Ray on my GitHub profile: he flies while I'm coding, drifts when I've stopped, and sleeps when I've been away.
+// WakaTime is only asked when it last heard from me. Nothing about the project, file or language is read or shown.
+import { picture } from "../picture.js";
+const MIN = 60_000, HOUR = 60 * MIN;
+
+export function mood(last, now = Date.now()) {
+  if (!last) return "unknown";
+  const gone = now - last, hour = new Date(now + 5.5 * HOUR).getUTCHours(); // Chennai
+  if (gone < 15 * MIN) return "now";
+  return gone > 8 * HOUR || (gone > HOUR && (hour >= 23 || hour < 7)) ? "asleep" : "break";
+}
+
+export const ago = (ms) => {
+  const say = (n, w) => `Last coded ${n} ${w}${n === 1 ? "" : "s"} ago`;
+  if (ms < HOUR) return say(Math.max(1, Math.round(ms / MIN)), "minute");
+  return ms < 24 * HOUR ? say(Math.round(ms / HOUR), "hour") : say(Math.round(ms / (24 * HOUR)), "day");
+};
+
+async function lastSeen() {
+  const token = process.env.WAKATIME_TOKEN; if (!token) return 0;
+  try {
+    const r = await fetch("https://wakatime.com/api/v1/users/current", { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok) { console.error("WakaTime said", r.status); return 0; }
+    return Date.parse((await r.json()).data?.last_heartbeat_at) || 0;
+  } catch (e) { console.error("WakaTime didn't answer:", e.name); return 0; }
+}
+
+export async function GET() {
+  const last = await lastSeen(), m = mood(last);
+  return new Response(picture(m, m === "break" || m === "asleep" ? ago(Date.now() - last) : ""), { headers: {
+    "content-type": "image/svg+xml; charset=utf-8",
+    "cache-control": "no-cache, no-store, must-revalidate", // so GitHub's image proxy asks again
+    "vercel-cdn-cache-control": "max-age=60", // and WakaTime hears from us once a minute at most
+  } });
+}
