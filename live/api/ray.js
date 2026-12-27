@@ -32,7 +32,7 @@ export async function GET() {
   const last = await lastSeen(), m = mood(last);
   return new Response(picture(m, m === "break" || m === "asleep" ? ago(Date.now() - last) : "", sky()), { headers: {
     "content-type": "image/svg+xml; charset=utf-8",
-    "cache-control": "no-cache, no-store, must-revalidate", // so GitHub's image proxy asks again
+    "cache-control": "no-cache, max-age=0, must-revalidate", // GitHub's image proxy keeps a copy for 20 minutes or more unless max-age=0 is spelled out
     "vercel-cdn-cache-control": "max-age=60", // and WakaTime hears from us once a minute at most
   } });
 }
