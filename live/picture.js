@@ -23,13 +23,15 @@ function flying() {
   return { L, water: 146, body: `<g class="d">${body}</g>`, front: `<g clip-path="url(#w)">${wind}</g>`, css: `.w{animation:w ${time}s linear infinite}@keyframes w{${steps}}.d{animation:d 11s ease-in-out infinite}@keyframes d{0%,100%{transform:translate(-18px,5px)}50%{transform:translate(22px,-9px)}}.v{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;opacity:.4;animation:v 2s linear infinite}@keyframes v{from{transform:translateX(520px)}to{transform:translateX(-230px)}}` };
 }
 
-/** Resting: folded in an S on the still water, his head laid across the top. */
+/** On the still water: sitting up in an S, looking ahead, or asleep with his head laid across his own back. */
 function resting(sleeps) {
   const L = 560, r = 21, lap = 3, low = 178, pts = [];
   let x = 112, y = low - 12, a = 0.45, s = 0;
   const go = (len, turn = 0) => { for (let u = 0; u < len; u += 0.5) { pts.push([s, x, y, a]); a += (turn / len) * 0.5; x += Math.cos(a) * 0.5; y += Math.sin(a) * 0.5; s += 0.5; } };
   const NECK = L * (1 - HEAD), half = Math.PI * r;
-  go(50, -0.45); go(94); go(half, -Math.PI); go(112); go(half, Math.PI); go(NECK - s - 34); go(34, 0.27); go(2);
+  go(50, -0.45); go(94); go(half, -Math.PI);
+  if (sleeps) { go(112); go(half, Math.PI); go(NECK - s - 34); go(34, 0.27); go(2); }
+  else { go(NECK - s - 119); go(47, 0.7 * Math.PI); go(12); go(58, 0.3 * Math.PI + 0.1); go(2); }
   const at = (q) => pts[Math.min(pts.length - 1, Math.round(q * 2))];
   const place = (q, piece) => { const [, px, py, t] = at(q); return `<g transform="translate(${n(px)} ${n(py)}) rotate(${deg(t)})">${piece}</g>`; };
   const k = L / 1600, [, hx, hy, ht] = at(NECK), ex = (1504 - 1280) * k, ey = (84 - 100) * k;
