@@ -1,5 +1,5 @@
 <!-- The pictures are made by tools/art.mjs; art/year.svg is redrawn every morning by .github/workflows/year.yml; the live Ray is live/, on Vercel. -->
-<a href="#"><picture><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still.webp" /><img src="art/banner.webp" width="100%" alt="A scroll unrolls, the name Vijayaraaghavan is brushed onto it, and Ray, an ink dragon, swims in beneath it" /></picture></a>
+<a href="#"><picture><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still.webp" /><img src="art/banner.webp" width="100%" alt="A scroll unrolls, the name Vijayaraaghavan is brushed onto it, underlined and stamped with my seal" /></picture></a>
 
 <p align="center">
 I design interfaces and build them myself, so nothing gets lost on the way.<br />

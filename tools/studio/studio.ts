@@ -1,28 +1,26 @@
 // The pictures on my profile, drawn with the same pieces as my portfolio. tools/art.mjs opens this page and films it.
-import { mountTitle } from "@vijayaraaghavanks/kiseki";
-import { strip, JOINTS, type S } from "../../../portfolio/src/lib/ray2d";
+import { mountTitle, prepare, draw, style, type Pt } from "@vijayaraaghavanks/kiseki";
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const out = (t: number) => 1 - (1 - clamp(t)) ** 3;
 const W = 880;
-export const SECONDS = 7;
+export const SECONDS = 5.6;
 
 function banner() {
-  const name = $<HTMLCanvasElement>("#name"), show = mountTitle(name, "Vijayaraaghavan", { size: 86, seed: 7, big: true }), ink = strip(30)!, vk = $("#vk");
-  const w = name.getBoundingClientRect().width; Object.assign(name.style, { left: (W - w) / 2 + "px", top: "46px" });
-  const L = 520, spine: S[] = Array.from({ length: JOINTS + 1 }, () => ({ x: 0, y: 0 }));
-  let last = 0, phase = 0;
+  const name = $<HTMLCanvasElement>("#name"), show = mountTitle(name, "Vijayaraaghavan", { size: 86, seed: 7, big: true }), line = $<HTMLCanvasElement>("#line"), vk = $("#vk");
+  const w = name.getBoundingClientRect().width; Object.assign(name.style, { left: (W - w) / 2 + "px", top: "40px" });
+  // one long dry-brush stroke under the name, as on my home page
+  line.width = W * 2; line.height = 300 * 2; const ctx = line.getContext("2d")!; ctx.scale(2, 2);
+  const pts: Pt[] = Array.from({ length: 14 }, (_, i) => { const u = i / 13; return [u * 5200, 70 * Math.sin(u * 3.4) + 50 * u, 0.5 + 0.35 * Math.sin(Math.min(1, u * 1.6 + 0.12) * 2.4) - 0.3 * u]; });
+  const BRUSH = { ...style, width: 260, drain: 1.15, wash: 0.3 };
+  const stroke = prepare({ strokes: [pts], width: 5200, box: [0, -100, 5200, 200] }, BRUSH, 11);
   return (t: number) => {
     const open = out((t - 0.1) / 1.5), half = 16 + (W / 2 - 30) * open;
     $(".roll").style.clipPath = `inset(0 ${W / 2 - 14 - half}px)`; $("#ra").style.left = W / 2 - half + "px"; $("#rb").style.left = W / 2 + half + "px";
     show(clamp((t - 1.3) / 2.44)); name.style.visibility = t < 1.3 ? "hidden" : "visible";
-    // Ray swims in under the name and settles there, as the line beneath it
-    const p = clamp((t - 2.1) / 3.7), nose = -10 + 662 * (1 - (1 - p) ** 2.2), calm = ss(5.2, SECONDS - 0.1, t);
-    spine.forEach((q, i) => { const x = nose - (i / JOINTS) * L; q.x = x; q.y = 226 + Math.sin(x / 66 + 0.6) * 13 + Math.sin(x / 31) * 1.2; q.a = x < 24 ? 0 : 1; });
-    const dt = Math.max(0, t - last); last = t; phase += dt * (5.5 - 4.5 * calm);
-    ink.draw(spine, L, dt || 0.016, phase, 7 - 3.5 * calm, t < 2.1 ? 0 : 1);
-    const s = clamp((t - 5.5) / 0.22); vk.style.opacity = String(s); vk.style.transform = `rotate(-5deg) scale(${1.5 - 0.5 * out(s)})`;
+    const p = out((t - 3.75) / 0.8); ctx.clearRect(0, 0, W, 300); if (p > 0.01) draw(ctx, stroke, BRUSH, { x: 142, y: 211, size: 96, ink: "#121212", progress: p });
+    const s = clamp((t - 4.8) / 0.22); vk.style.opacity = String(s); vk.style.transform = `rotate(-5deg) scale(${1.5 - 0.5 * out(s)})`;
   };
 }
 

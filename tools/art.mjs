@@ -1,4 +1,4 @@
-// Draws the banner and the project cards into art/. Needs my portfolio checked out next to this repo (Ray, the silk, the
+// Draws the banner and the project cards into art/. Needs my portfolio checked out next to this repo (the silk, the
 // parchment and the seals come from there), and Chrome or Brave:  node tools/art.mjs [banner] [cards]
 import { createServer } from "node:http"; import { createRequire } from "node:module"; import { existsSync, readFileSync, realpathSync } from "node:fs"; import { fileURLToPath } from "node:url"; import path from "node:path";
 import { build } from "esbuild"; import { chromium } from "playwright-core";
@@ -26,7 +26,7 @@ const shot = (p) => p.screenshot({ omitBackground: true });
 
 async function banner() {
   const FPS = 20, p = await open(880, 300, 1.6), n = await p.evaluate(() => { window.at = window.banner(); return window.SECONDS; }), frames = [];
-  await p.waitForTimeout(500); // Ray's painting loads
+  await p.waitForTimeout(500);
   for (let i = 0; i <= n * FPS; i++) { await p.evaluate((t) => new Promise((ok) => { window.at(t); requestAnimationFrame(() => requestAnimationFrame(ok)); }), i / FPS); frames.push(await shot(p)); }
   await sharp(frames, { join: { animated: true } }).webp({ quality: 74, alphaQuality: 80, effort: 5, loop: 1, delay: frames.map(() => 1000 / FPS), minSize: true }).toFile(path.join(root, "art/banner.webp"));
   await sharp(frames.at(-1)).webp({ quality: 86 }).toFile(path.join(root, "art/banner-still.webp"));
