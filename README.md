@@ -1,77 +1,31 @@
-<h1 align="center">Hi 👋, I'm K S Vijayaraaghavan</h1>
-<h3 align="center">A Computer Science Engineering student from India</h3>
+<!-- The pictures are made by tools/art.mjs; art/year.svg is redrawn every morning by .github/workflows/year.yml. -->
+<a href="#"><picture><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still.webp" /><img src="art/banner.webp" width="100%" alt="A scroll unrolls, the name Vijayaraaghavan is brushed onto it, and Ray, an ink dragon, swims in beneath it" /></picture></a>
 
----
-
-<div align="center">
-  
-### 🌐 Connect with me
-<a href="https://instagram.com/k.s.vijay_raaghavan">
-  <img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white" />
-</a>
-<a href="mailto:vijayaraaghavan.s.123@gmail.com">
-  <img src="https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white" />
-</a>
-<a href="https://linkedin.com/in/k-s-vijayaraaghavan">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white" />
-</a>
-<a href="https://github.com/VijayaraaghavanKS">
-  <img src="https://img.shields.io/badge/GitHub-100000?logo=github&logoColor=white" />
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-### 📊 GitHub Stats
-<img src="https://nirzak-streak-stats.vercel.app/?user=VijayaraaghavanKS&theme=onedark&hide_border=false" alt="Streak Stats" />
-<br/><br/>
-<img src="https://github-readme-stats.vercel.app/api?username=VijayaraaghavanKS&theme=onedark&hide_border=false&include_all_commits=true&count_private=true" alt="Profile Stats" height="165"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=VijayaraaghavanKS&theme=onedark&hide_border=false&include_all_commits=true&count_private=true&layout=compact" alt="Language Stats" height="165"/>
-<br/><br/>
-
-### 🔝 Top Contributed Repo
-<img src="https://github-contributor-stats.vercel.app/api?username=VijayaraaghavanKS&limit=5&theme=onedark&combine_all_yearly_contributions=true&count_private=true&hide_contributor_rank=false" />
-
-</div>
-
----
-
-## 🛠️ Languages and Tools
-
-<h3 align="center">Frontend Development</h3>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="react" width="40" height="40"/>
+I design interfaces and build them myself, so nothing gets lost on the way.<br />
+Computer science student at SSN College of Engineering, Chennai. Open to client work and internships.
 </p>
 
-<h3 align="center">Backend Development</h3>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="nodejs" width="40" height="40"/>
+<a href="https://portfolio-plum-kappa-76.vercel.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
+<a href="https://portfolio-plum-kappa-76.vercel.app/ride"><b>Ride with Ray</b></a> &nbsp;·&nbsp;
+<a href="https://www.linkedin.com/in/k-s-vijayaraaghavan"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+<a href="mailto:vijayaraaghavan.s.123@gmail.com"><b>Email</b></a>
 </p>
 
-<h3 align="center">Database</h3>
+### Selected work
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="mongodb" width="40" height="40"/>
+<a href="https://github.com/VijayaraaghavanKS/kiseki"><img src="art/kiseki.webp" width="412" alt="Kiseki: a brush typeface I drew in code, stroke by stroke. Free to use." /></a>
+<a href="https://portfolio-plum-kappa-76.vercel.app/work/finpilot"><img src="art/finpilot.webp" width="412" alt="FinPilot: the one finance app I'd never have to replace. I use it every day." /></a>
+<a href="https://portfolio-plum-kappa-76.vercel.app/work/cis"><img src="art/cis.webp" width="412" alt="Delphi: ask about a case, get the evidence with the answer. Top 20 of 1,100+ teams." /></a>
+<a href="https://github.com/blackscythe123/voxa"><img src="art/voxa.webp" width="412" alt="Voxa: talk instead of typing, in any app. Simiyon's project; I work on the Mac version." /></a>
 </p>
 
-<h3 align="center">Containerization & DevOps</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="docker" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" alt="kubernetes" width="40" height="40"/>
-</p>
+<p align="center"><sub>Kiseki and Voxa open their repos. FinPilot and Delphi are private, so they open on my portfolio.</sub></p>
 
-<h3 align="center">Mobile Development</h3>
-<p align="center">
-  <img src="https://www.vectorlogo.zone/logos/flutterio/flutterio-icon.svg" alt="flutter" width="40" height="40"/>
-</p>
+### My year in ink
+
+<a href="#"><img src="art/year.svg" width="100%" alt="My GitHub contributions over the last year. Ray swims through them and inks every day I worked." /></a>
+
+<p align="center">Mostly TypeScript, React, Next.js, Astro and Three.js, with Supabase or Python behind them.</p>

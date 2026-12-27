@@ -1,0 +1,7 @@
+{
+  "name": "profile",
+  "private": true,
+  "type": "module",
+  "scripts": { "art": "node tools/art.mjs", "year": "node tools/year.mjs" },
+  "devDependencies": { "@vijayaraaghavanks/kiseki": "0.3.0", "esbuild": "^0.25.0", "playwright-core": "^1.57.0" }
+}
