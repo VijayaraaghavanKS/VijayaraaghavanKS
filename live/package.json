@@ -1,0 +1,7 @@
+{
+  "name": "live-ray",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": { "@vijayaraaghavanks/kiseki": "0.3.0" }
+}

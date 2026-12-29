@@ -11,7 +11,7 @@
   .rod { position: absolute; top: 4px; bottom: 4px; width: 20px; margin-left: -10px; border-radius: 3px; z-index: 40; background: linear-gradient(90deg, #1d0f06, #6e4523 32%, #9a6a3a 45%, #4a2a12 72%, #150a04); }
   .rod::before, .rod::after { content: ""; position: absolute; left: 4px; right: 4px; height: 8px; border-radius: 3px; background: linear-gradient(90deg, #7b5527, #e6c27a 40%, #8a6230); }
   .rod::before { top: -4px; } .rod::after { bottom: -4px; }
-  #name { position: absolute; }
+  #name { position: absolute; } #line { position: absolute; inset: 0; width: 880px; height: 300px; }
   #vk { position: absolute; width: 58px; right: 112px; bottom: 44px; mix-blend-mode: multiply; }
   /* a card: one project on a piece of parchment */
   #card { position: absolute; inset: 0; display: none; }
@@ -20,6 +20,6 @@
   #card canvas { position: absolute; left: 116px; }
   #card p { position: absolute; left: 36px; right: 36px; top: 124px; margin: 0; font-size: 18px; line-height: 1.38; font-weight: 500; text-wrap: pretty; }
 </style>
-<div id="banner"><div class="roll"><div class="sheet"></div></div><canvas id="name"></canvas><img id="vk" src="/seals/you.webp" /><i class="rod" id="ra"></i><i class="rod" id="rb"></i></div>
+<div id="banner"><div class="roll"><div class="sheet"></div></div><canvas id="line"></canvas><canvas id="name"></canvas><img id="vk" src="/seals/you.webp" /><i class="rod" id="ra"></i><i class="rod" id="rb"></i></div>
 <div id="card"><div class="p"></div><img class="seal" /><canvas></canvas><p></p></div>
 <script type="module" src="/studio.js"></script>
