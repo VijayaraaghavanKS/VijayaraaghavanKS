@@ -1,4 +1,4 @@
-// Ray on my GitHub profile: he flies while I'm coding, rests when I've stopped, and sleeps when I've been away.
+// Ray on my GitHub profile: he flies while I'm coding, chills beside me when I've stopped, and sleeps when I've been away.
 // WakaTime is only asked when it last heard from me. Nothing about the project, file or language is read or shown.
 import { picture } from "../picture.js";
 const MIN = 60_000, HOUR = 60 * MIN;
@@ -7,10 +7,10 @@ const hourOf = (now) => new Date(now + 5.5 * HOUR).getUTCHours(); // Chennai
 export const sky = (now = Date.now()) => { const h = hourOf(now); return h < 5 || h >= 19 ? "night" : h < 8 ? "dawn" : h < 16 ? "noon" : "dusk"; };
 
 export function mood(last, now = Date.now()) {
-  if (!last) return "unknown";
+  if (!last) return "chill";
   const gone = now - last, hour = hourOf(now);
   if (gone < 15 * MIN) return "now";
-  return gone > 8 * HOUR || (gone > HOUR && (hour >= 23 || hour < 7)) ? "asleep" : "break";
+  return gone > 8 * HOUR || (gone > HOUR && (hour >= 23 || hour < 7)) ? "asleep" : gone > 2 * HOUR ? "break" : "chill";
 }
 
 export const ago = (ms) => {
